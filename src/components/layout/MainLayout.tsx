@@ -1,22 +1,20 @@
-import { useLocation } from 'react-router-dom';
-import { AppHeader } from '@/components/layout/AppHeader.tsx';
-import { AppFooter } from '@/components/layout/AppFooter.tsx';
-import type { ReactNode } from 'react';
+import { Suspense } from 'react';
+import { Outlet } from 'react-router-dom';
 
-export default function MainLayout({ children }: { children: ReactNode }) {
-  const location = useLocation();
-  const isAuth = ['/register', '/login'].includes(location.pathname);
-  const isNotFound = !['/', '/about', '/contact', '/login', '/register'].includes(
-    location.pathname,
-  );
+import { AppHeader } from '@/components/AppHeader.tsx';
+import { AppFooter } from '@/components/AppFooter.tsx';
+import { Loader } from '@/components/ui/Loader.tsx';
 
+export default function MainLayout() {
   return (
-    <div>
-      {isAuth || isNotFound ? null : <AppHeader />}
-      <main className="mx-auto px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10">
-        {children}
+    <div className="flex min-h-screen flex-col">
+      <AppHeader />
+      <main className="mx-auto flex w-full flex-1 flex-col px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10">
+        <Suspense fallback={<Loader />}>
+          <Outlet />
+        </Suspense>
       </main>
-      {isAuth || isNotFound ? null : <AppFooter />}
+      <AppFooter />
     </div>
   );
 }

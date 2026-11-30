@@ -47,7 +47,14 @@ export const ThemeToggle = ({ className }: Props) => {
   };
 
   return (
-    <button className={`${className} cursor-pointer`} onClick={toggleTheme}>
+    <button
+      type="button"
+      aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+      className={`${className ?? ''} inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg
+        text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
+      onClick={toggleTheme}
+    >
       {theme === 'dark' ? (
         <Sun size={20} aria-hidden="true" />
       ) : (

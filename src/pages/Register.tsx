@@ -1,10 +1,21 @@
-import { useAuth } from '@/hooks/useAuth.ts';
+import { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+import { useAuthForms } from '@/hooks/useAuthForms.ts';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Button } from '@/components/ui/Button.tsx';
 import { Input } from '@/components/ui/Input.tsx';
+import { Link } from 'react-router-dom';
 
 export default function Register() {
-  const { registerField, registerErrors, loading, onRegister } = useAuth();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const {
+    registerField,
+    registerErrors,
+    loading,
+    onRegister,
+    registerAuthError,
+  } = useAuthForms();
   const { displayName, email, password, confirmPassword } = registerErrors;
 
   return (
@@ -36,34 +47,65 @@ export default function Register() {
           </div>
 
           <div>
-            <Input
-              type="password"
-              placeholder="Password"
-              error={password?.message}
-              {...registerField('password')}
-            />
+            <div className="relative">
+              <Input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Password"
+                error={password?.message}
+                {...registerField('password')}
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-text"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
             {password && <span className="text-red-500">{password.message}</span>}
           </div>
 
           <div>
-            <Input
-              type="password"
-              placeholder="Confirm password"
-              error={confirmPassword?.message}
-              {...registerField('confirmPassword')}
-            />
+            <div className="relative">
+              <Input
+                type={showConfirmPassword ? 'text' : 'password'}
+                placeholder="Confirm password"
+                error={confirmPassword?.message}
+                {...registerField('confirmPassword')}
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-text"
+                aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+              >
+                {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
             {confirmPassword && <span className="text-red-500">{confirmPassword.message}</span>}
           </div>
+
+          {registerAuthError && (
+            <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-500">
+              {registerAuthError}
+            </div>
+          )}
 
           <Button type="submit" disabled={loading}>
             Create account
           </Button>
         </form>
         <p className="mt-5 text-center text-sm text-muted">
-          Already have an account?{' '}
-          <span className="font-semibold text-primary transition-colors duration-150 hover:text-primary-hover">
-            Sign in
-          </span>
+          {'Already have an account? '}
+          <Link
+            to="/login"
+            className="font-semibold text-primary transition-colors duration-150 hover:text-primary-hover"
+          >
+            Log in
+          </Link>
         </p>
       </div>
     </div>
