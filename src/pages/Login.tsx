@@ -8,12 +8,11 @@ import { Input } from '@/components/ui/Input.tsx';
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  const { loginField, loginErrors, loading, onLogin, loginAuthError } =
-    useAuthForms();
+  const { loginField, loginErrors, loading, onLogin, loginAuthError } = useAuthForms();
   const { email, password } = loginErrors;
 
   return (
-    <div className="flex items-end sm:items-center justify-center w-screen h-screen">
+    <div className="flex items-end sm:items-center justify-center w-full min-h-screen">
       <div className="w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-border bg-surface p-6 shadow-card-rest sm:p-8 text-center">
         <div className="flex items-center justify-between mb-6 px-4">
           <h1 className="text-2xl font-semibold text-text">Welcome Back</h1>

@@ -27,7 +27,7 @@ export const AppHeader = () => {
           <span className="flex items-center justify-center h-9 w-9 rounded-lg bg-primary-soft">
             <BookOpen className="h-5 w-5 text-primary" />
           </span>
-          <span className="hidden text-sm font-semibold text-text sm:inline">Interview Prep</span>
+          <span className="hidden text-sm font-semibold text-text sm:inline">CardBox</span>
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">

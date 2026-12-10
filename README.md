@@ -1,4 +1,4 @@
-# Interview Prep
+# CardBox
 
 A small app for preparing for technical interviews. Create **topics** (JavaScript, React, HTTP…) and collect **notes** for each one: questions, answers, code snippets and key points.
 
